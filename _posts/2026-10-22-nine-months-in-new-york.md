@@ -1,7 +1,6 @@
 ---
 title: "9 months in new york"
 date: 2026-10-22
-published: false
 tags: [reflection]
 description: >-
   9 months of new people and alot of code and missing my dog and buying too
