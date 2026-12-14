@@ -1,32 +1,69 @@
 ---
 layout: default
+slides: true
 description: >-
   Alec Jude Wilson's corner of the internet — writing about things built,
   broken, and taken apart, plus a short list of projects.
 ---
 
-<section class="home-intro">
-  <div class="wrap">
-    <h1>Hi, I&rsquo;m Alec.</h1>
+{% comment %}
+  The home page is a stack of full-height slides. Scrolling stays native:
+  CSS snaps gently (proximity, never mandatory) and any slide is free to run
+  taller than the screen. The last slide, the footer, is a half-height sheet
+  that rises over the pinned resume slide instead of pushing it away.
+{% endcomment %}
+
+<section class="slide slide-intro" id="intro" data-slide="Intro">
+  <div class="wrap slide-body">
+    <h1>Hi, I&rsquo;m Jude.</h1>
+    <p class="intro-lede">
+      I&rsquo;m a software engineer in New York, and I like building things
+      and taking them apart. At work that&rsquo;s production AI systems. On
+      my own it&rsquo;s iOS apps, shipped through
+      <a href="https://belayer.dev">Belayer</a>, my studio.
+    </p>
     <p>
-      This is my corner of the internet. I write here when something seems
-      worth writing down &mdash; usually after I&rsquo;ve built something,
-      broken something, or taken something apart to see how it works. There&rsquo;s
-      also a short list of things I&rsquo;m making.
+      I write when something feels worth writing down, like the WHOOP
+      Bluetooth protocol, a model that prices baseball games, or nine months
+      in a new city.
     </p>
     <p class="aside">
-      If you want to say hi: <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>.
+      Say hi: <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
     </p>
+  </div>
+  <a class="slide-next" href="#projects"><span>Projects</span><span class="arrow" aria-hidden="true">&darr;</span></a>
+</section>
+
+<section class="slide slide-projects" id="projects" data-slide="Projects" aria-labelledby="projects-label">
+  <div class="wrap slide-body">
+    <p class="slide-label">Projects</p>
+    <h2 class="slide-title" id="projects-label">What I&rsquo;m shipping now.</h2>
+    {% include project-groups.html %}
+    {% comment %} "See all" reveals past work in place; without JS it simply shows. {% endcomment %}
+    {% assign past = site.data.work | where: "list", "past" %}
+    {% if past.size > 0 %}
+      <div class="more-block is-collapsed" id="projects-more">
+        <p class="group-label">Past work</p>
+        {% include project-groups.html list="past" %}
+      </div>
+      <p class="more">
+        <button type="button" class="btn btn-small see-all" aria-expanded="false" aria-controls="projects-more"
+                data-less="Show fewer">See all</button>
+      </p>
+    {% endif %}
   </div>
 </section>
 
-<section class="home-section">
-  <div class="wrap">
-    <span class="section-label">Writing</span>
+<section class="slide" id="writing" data-slide="Writing" aria-labelledby="writing-label">
+  <div class="wrap slide-body">
+    <p class="slide-label">Writing</p>
+    <h2 class="slide-title" id="writing-label">Built, broken, written down.</h2>
+    {% assign shown = 5 %}
     {% if site.posts.size > 0 %}
-      <ul class="post-list">
+      {% comment %} Posts past the first few are marked extra; "See all" reveals them in place. {% endcomment %}
+      <ul class="post-list{% if site.posts.size > shown %} is-collapsed{% endif %}" id="writing-list">
         {% for post in site.posts %}
-          <li>
+          <li{% if forloop.index > shown %} class="is-extra"{% endif %}>
             <a href="{{ post.url }}">
               <span class="t">{{ post.title }}</span>
               <span class="d">{{ post.date | date: "%b %Y" }}</span>
@@ -34,16 +71,78 @@ description: >-
           </li>
         {% endfor %}
       </ul>
-      <p class="more"><a href="/feed.xml">Follow along by RSS</a></p>
+      <p class="more">
+        {% if site.posts.size > shown %}
+          <button type="button" class="btn btn-small see-all" aria-expanded="false" aria-controls="writing-list"
+                  data-less="Show fewer">See all {{ site.posts.size }}</button>
+        {% endif %}
+        <a href="/feed.xml" class="rss">RSS</a>
+      </p>
     {% else %}
       <p class="lead">Nothing here yet.</p>
     {% endif %}
   </div>
 </section>
 
-<section class="home-section">
-  <div class="wrap">
-    <span class="section-label">Projects</span>
-    {% include project-groups.html %}
-  </div>
-</section>
+{% comment %} The stage pins the resume slide while the footer sheet scrolls up over it. {% endcomment %}
+<div class="resume-stage">
+  <section class="slide slide-resume" id="resume" data-slide="Resume" aria-labelledby="resume-label">
+    <div class="wrap slide-body">
+      <p class="slide-label">Resume</p>
+      <h2 class="slide-title" id="resume-label">Where I&rsquo;ve been.</h2>
+      <p class="resume-summary">
+        I build production AI systems. Before that, I spent a year in DevOps
+        keeping infrastructure up for 1,000+ engineers. On my own, I take apps
+        from first sketch to the App Store.
+      </p>
+      {% comment %} Condensed from /resume.html; keep the two in step. {% endcomment %}
+      <ul class="role-list">
+        <li>
+          <span class="r-title">Software Engineer, AI Systems</span>
+          <span class="r-org">Watchtower</span>
+          <span class="d">2026 &ndash; now</span>
+        </li>
+        <li>
+          <span class="r-title">Founder &amp; Lead Engineer</span>
+          <span class="r-org"><a href="https://belayer.dev">Belayer</a></span>
+          <span class="d">2025 &ndash; now</span>
+        </li>
+        <li>
+          <span class="r-title">DevOps Engineer</span>
+          <span class="r-org">Watchtower</span>
+          <span class="d">2025 &ndash; 2026</span>
+        </li>
+      </ul>
+      <p class="more"><a href="/resume.html">Full resume</a></p>
+    </div>
+  </section>
+
+  <footer class="footer-sheet" aria-label="Site footer">
+    <div class="wrap sheet-body">
+      <p class="sheet-kicker">Building something interesting?</p>
+      <p class="sheet-hello"><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
+      <ul class="sheet-links">
+        <li><a href="{{ site.social.github }}" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="{{ site.social.instagram }}" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="{{ site.social.unsplash }}" target="_blank" rel="noopener">Unsplash</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li><a href="/legal/">Legal</a></li>
+      </ul>
+      <div class="sheet-foot">
+        <span>&copy; {{ 'now' | date: "%Y" }} Alec Jude Wilson</span>
+        <a href="#intro" class="sheet-top">Top <span aria-hidden="true">&uarr;</span></a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<nav class="slide-rail" aria-label="Sections">
+  <ol>
+    <li><a href="#intro">Intro</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#resume">Resume</a></li>
+  </ol>
+</nav>
+
+<script src="/assets/home.js" defer></script>

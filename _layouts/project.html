@@ -1,31 +1,91 @@
 ---
 layout: default
 ---
+{% comment %}
+  A project page: title and facts, a framed cover, then sections with their
+  names in the margin column (the resume's system). Front matter used:
+  title, tagline, kind, year, status, role, stack, links, cover, cover_alt,
+  challenge, approach, outcome. Anything missing is simply left out.
+{% endcomment %}
+{% assign ordered = site.projects | sort: "order" %}
+{% for p in ordered %}{% if p.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
+{% assign next_idx = idx | plus: 1 %}
+{% if next_idx >= ordered.size %}{% assign next_idx = 0 %}{% endif %}
+{% assign next_project = ordered[next_idx] %}
+
 <article class="project-page">
   <div class="wrap">
-    <p class="crumb"><a href="/projects/">&larr; Projects</a></p>
-    <h1>{{ page.title }}</h1>
-    <p class="tagline">{{ page.tagline }}</p>
-    <p class="p-meta">{{ page.kind }} &middot; {{ page.year }}{% if page.status %} &middot; {{ page.status }}{% endif %}</p>
+    <p class="crumb"><a href="/#projects">&larr; Projects</a></p>
 
-    {% if page.links.size > 0 %}
-    <p class="p-links">
-      {% for link in page.links %}
-        <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }} &nearr;</a>
-      {% endfor %}
-    </p>
-    {% endif %}
+    <header class="pp-head">
+      <h1>{{ page.title }}</h1>
+      <p class="pp-tagline">{{ page.tagline }}</p>
+
+      <dl class="pp-facts">
+        {% if page.kind %}<div><dt>Platform</dt><dd>{{ page.kind }}</dd></div>{% endif %}
+        {% if page.year %}<div><dt>Year</dt><dd>{{ page.year }}</dd></div>{% endif %}
+        {% if page.status %}<div><dt>Status</dt><dd>{{ page.status }}</dd></div>{% endif %}
+        {% if page.role %}<div><dt>Role</dt><dd>{{ page.role }}</dd></div>{% endif %}
+      </dl>
+
+      {% if page.links.size > 0 %}
+      <p class="pp-links">
+        {% for link in page.links %}
+          <a href="{{ link.url }}" class="btn{% if forloop.first %} btn-primary{% endif %}" target="_blank" rel="noopener">{{ link.label }} <span aria-hidden="true">&nearr;</span></a>
+        {% endfor %}
+      </p>
+      {% endif %}
+    </header>
 
     {% if page.cover %}
-    <div class="project-cover">
-      <img src="{{ page.cover }}" alt="{{ page.title }}" loading="eager">
-    </div>
+    <figure class="pp-cover">
+      <img src="{{ page.cover }}" alt="{{ page.cover_alt | default: page.title }}" loading="eager">
+    </figure>
     {% endif %}
 
-    <div class="prose">
-      {{ content }}
-    </div>
+    <section class="r-section">
+      <h2 class="r-label">Overview</h2>
+      <div class="r-body prose">
+        {{ content }}
+      </div>
+    </section>
+
+    {% if page.challenge %}
+    <section class="r-section">
+      <h2 class="r-label">The problem</h2>
+      <div class="r-body"><p class="pp-note">{{ page.challenge }}</p></div>
+    </section>
+    {% endif %}
+
+    {% if page.approach %}
+    <section class="r-section">
+      <h2 class="r-label">The approach</h2>
+      <div class="r-body"><p class="pp-note">{{ page.approach }}</p></div>
+    </section>
+    {% endif %}
+
+    {% if page.outcome %}
+    <section class="r-section">
+      <h2 class="r-label">Where it landed</h2>
+      <div class="r-body"><p class="pp-note">{{ page.outcome }}</p></div>
+    </section>
+    {% endif %}
+
+    {% if page.stack.size > 0 %}
+    <section class="r-section">
+      <h2 class="r-label">Built with</h2>
+      <div class="r-body">
+        <ul class="pp-stack">{% for s in page.stack %}<li>{{ s }}</li>{% endfor %}</ul>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if next_project and next_project.url != page.url %}
+    <a class="pp-next" href="{{ next_project.url }}">
+      <span class="pp-next-dir">Next project</span>
+      <span class="pp-next-title">{{ next_project.title }} <span class="arrow" aria-hidden="true">&rarr;</span></span>
+      <span class="pp-next-tag">{{ next_project.tagline }}</span>
+    </a>
+    {% endif %}
   </div>
 </article>
-
-<script src="/assets/diagrams.js" defer></script>

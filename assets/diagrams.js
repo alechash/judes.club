@@ -140,12 +140,12 @@
   }
 
   function config() {
-    var bg     = token('--bg', '#f7f4ee');
-    var text   = token('--text', '#23211c');
-    var muted  = token('--muted', '#6f6a5e');
-    var faint  = token('--faint', '#a59d8f');
-    var line   = token('--line', '#e2dccf');
-    var accent = token('--accent', '#8f4a24');
+    var bg     = token('--bg', '#f5f4f0');
+    var text   = token('--text', '#131313');
+    var muted  = token('--muted', '#595853');
+    var faint  = token('--faint', '#9c9a93');
+    var line   = token('--line', '#e2e0d9');
+    var accent = token('--accent', '#2c48d6');
     var serif  = token('--serif', 'Charter, Georgia, serif');
     var dark   = isDark(bg);
 

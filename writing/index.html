@@ -1,41 +1,19 @@
 ---
-layout: default
-title: Writing
+layout: null
 permalink: /writing/
-description: >-
-  Essays and notes by Alec Jude Wilson — on software, reverse engineering,
-  and whatever else seemed worth writing down.
+sitemap: false
 ---
-
-<header class="page-head">
-  <div class="wrap">
-    <h1>Writing</h1>
-    <p>
-      Notes on things I&rsquo;ve built, broken, or taken apart.
-      New posts show up in the <a href="/feed.xml">RSS feed</a>.
-    </p>
-  </div>
-</header>
-
-<section class="writing-index">
-  <div class="wrap">
-    {% if site.posts.size > 0 %}
-      {% assign by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
-      {% for year in by_year %}
-        <p class="year-label">{{ year.name }}</p>
-        <ul class="post-list">
-          {% for post in year.items %}
-            <li>
-              <a href="{{ post.url }}">
-                <span class="t">{{ post.title }}</span>
-                <span class="d">{{ post.date | date: "%b %-d" }}</span>
-              </a>
-            </li>
-          {% endfor %}
-        </ul>
-      {% endfor %}
-    {% else %}
-      <p class="lead">Nothing here yet.</p>
-    {% endif %}
-  </div>
-</section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Writing — judes.club</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ site.url }}/#writing">
+  <meta http-equiv="refresh" content="0; url=/#writing">
+  <script>location.replace('/#writing');</script>
+</head>
+<body>
+  <p>Writing now lives on the <a href="/#writing">home page</a>.</p>
+</body>
+</html>

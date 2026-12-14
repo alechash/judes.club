@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: 'en' }}">
+<html lang="{{ site.lang | default: 'en' }}"{% if page.slides %} class="slides"{% endif %}>
 <head>
   {% include head.html %}
 </head>
@@ -10,7 +10,8 @@
     {{ content }}
   </main>
 
-  {% include footer.html %}
+  {% comment %} Slide pages carry their own footer (the sheet). {% endcomment %}
+  {% unless page.slides %}{% include footer.html %}{% endunless %}
 
   <script>
     // Theme toggle: no stored choice follows the system; the button flips it.
@@ -28,16 +29,22 @@
       }
 
       function syncMeta() {
-        if (themeMeta) themeMeta.setAttribute('content', currentTheme() === 'light' ? '#f7f4ee' : '#131313');
+        if (themeMeta) themeMeta.setAttribute('content', currentTheme() === 'light' ? '#f5f4f0' : '#0f0f11');
       }
 
       syncMeta();
 
       btn.addEventListener('click', function () {
         var next = currentTheme() === 'light' ? 'dark' : 'light';
-        root.dataset.theme = next;
-        btn.setAttribute('aria-pressed', next === 'light' ? 'true' : 'false');
-        syncMeta();
+        function apply() {
+          root.dataset.theme = next;
+          btn.setAttribute('aria-pressed', next === 'light' ? 'true' : 'false');
+          syncMeta();
+        }
+        // Crossfade the whole page between themes where the browser can.
+        var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (document.startViewTransition && !still) document.startViewTransition(apply);
+        else apply();
         try { localStorage.setItem('theme', next); } catch (e) {}
       });
     })();

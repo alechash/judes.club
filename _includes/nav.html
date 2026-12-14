@@ -3,9 +3,10 @@
   <div class="wrap nav-row">
     <a href="/" class="brand">judes.club</a>
     <div class="nav-links">
-      <a href="/writing/" class="{% if p contains '/writing' %}active{% endif %}">Writing</a>
-      <a href="/projects/" class="{% if p contains '/projects' %}active{% endif %}">Projects</a>
-      <a href="/resume.html">Resume</a>
+      {% comment %} Sections live on the home page; on the home page home.js marks the one in view. {% endcomment %}
+      <a href="/#projects" data-section="projects" class="{% if p contains '/projects' %}active{% endif %}">Projects</a>
+      <a href="/#writing" data-section="writing" class="{% if p contains '/writing' %}active{% endif %}">Writing</a>
+      <a href="/#resume" data-section="resume" class="{% if p contains '/resume' %}active{% endif %}">Resume</a>
       <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false" title="Switch theme"></button>
     </div>
   </div>

@@ -1,57 +1,80 @@
 /* judes.club — a quiet, text-first personal site.
-   One narrow column, system serif type, warm paper / soft ink themes. */
+   One narrow column; Geist for headings and UI, a serif for long reading;
+   ink-and-cobalt themes. */
 
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 img, video { max-width: 100%; height: auto; display: block; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
-/* ---------- Theme ---------- */
+/* ---------- Theme ----------
+   Ink and cobalt: a soft off-white page, near-black ink, and a single cobalt
+   accent for links, labels and anything interactive. Dark mode keeps the
+   same roles with a lighter periwinkle accent. */
 :root {
   color-scheme: light;
+  --sans: Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
-  --bg: #f7f4ee;
-  --text: #23211c;
-  --muted: #6f6a5e;
-  --faint: #a59d8f;
-  --line: #e2dccf;
-  --accent: #8f4a24;
-  --code-bg: rgba(30, 25, 10, 0.05);
-  --mark: rgba(143, 74, 36, 0.14);
-  --plot-up: #4f6b57;
-  --plot-down: #8f4a24;
+  /* Motion: one easing curve and three durations, used everywhere. */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 0.16s;
+  --mid: 0.32s;
+  --slow: 0.7s;
+
+  --bg: #f5f4f0;
+  --surface: #fcfbf8;
+  --text: #131313;
+  --muted: #595853;
+  --faint: #9c9a93;
+  --line: #e2e0d9;
+  --accent: #2c48d6;
+  --accent-strong: #1c32a6;
+  --accent-soft: rgba(44, 72, 214, 0.08);
+  --code-bg: rgba(20, 20, 40, 0.045);
+  --mark: rgba(44, 72, 214, 0.16);
+  --shadow: rgba(20, 20, 35, 0.22);
+  --plot-up: #2f7a55;
+  --plot-down: #c2412d;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #131313;
-    --text: #e6e1d6;
-    --muted: #a19a8b;
-    --faint: #6e6759;
-    --line: #2e2b24;
-    --accent: #d18c58;
-    --code-bg: rgba(255, 250, 235, 0.06);
-    --mark: rgba(209, 140, 88, 0.18);
-    --plot-up: #86ad92;
-    --plot-down: #d18c58;
+    --bg: #0f0f11;
+    --surface: #18181b;
+    --text: #ededea;
+    --muted: #a5a49e;
+    --faint: #6c6b67;
+    --line: #27272b;
+    --accent: #8fa2ff;
+    --accent-strong: #b8c4ff;
+    --accent-soft: rgba(143, 162, 255, 0.1);
+    --code-bg: rgba(255, 255, 255, 0.05);
+    --mark: rgba(143, 162, 255, 0.24);
+    --shadow: rgba(0, 0, 0, 0.7);
+    --plot-up: #6cc08f;
+    --plot-down: #f0826e;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #131313;
-  --text: #e6e1d6;
-  --muted: #a19a8b;
-  --faint: #6e6759;
-  --line: #2e2b24;
-  --accent: #d18c58;
-  --code-bg: rgba(255, 250, 235, 0.06);
-  --mark: rgba(209, 140, 88, 0.18);
-  --plot-up: #86ad92;
-  --plot-down: #d18c58;
+  --bg: #0f0f11;
+  --surface: #18181b;
+  --text: #ededea;
+  --muted: #a5a49e;
+  --faint: #6c6b67;
+  --line: #27272b;
+  --accent: #8fa2ff;
+  --accent-strong: #b8c4ff;
+  --accent-soft: rgba(143, 162, 255, 0.1);
+  --code-bg: rgba(255, 255, 255, 0.05);
+  --mark: rgba(143, 162, 255, 0.24);
+  --shadow: rgba(0, 0, 0, 0.7);
+  --plot-up: #6cc08f;
+  --plot-down: #f0826e;
 }
 
 /* ---------- Base ---------- */
@@ -59,9 +82,9 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 1.0625rem;
-  line-height: 1.7;
+  line-height: 1.65;
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -73,7 +96,12 @@ body {
 a { color: var(--text); text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; transition: text-decoration-color 0.15s ease, color 0.15s ease; }
 a:hover { text-decoration-color: var(--accent); color: var(--accent); }
 
-h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; text-wrap: balance; }
+h1, h2, h3, h4 { font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+
+/* Long-form reading stays in the serif; headings, UI and lists use Geist. */
+.prose { font-family: var(--serif); font-size: 1.08rem; line-height: 1.7; }
+.prose h2, .prose h3, .prose h4 { font-family: var(--sans); }
+.sidenote, .fn-popover, .footnotes { font-family: var(--serif); }
 
 ::selection { background: var(--mark); }
 
@@ -89,7 +117,7 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; text-wrap: balance; }
 /* ---------- Nav ---------- */
 .site-nav { padding: 2rem 0 0; }
 .nav-row { display: flex; align-items: baseline; gap: 1.25rem; }
-.brand { font-style: italic; text-decoration: none; font-size: 1.05rem; }
+.brand { font-weight: 700; letter-spacing: -0.03em; text-decoration: none; font-size: 1.05rem; }
 .brand:hover { color: var(--accent); }
 .nav-links { margin-left: auto; display: flex; align-items: center; gap: 1.1rem; }
 .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.95rem; }
@@ -114,18 +142,216 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; text-wrap: balance; }
 .theme-toggle:hover::before { background: linear-gradient(90deg, var(--text) 50%, transparent 50%); }
 .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* ---------- Home ---------- */
-.home-intro { padding: 4.5rem 0 1rem; }
-.home-intro h1 { font-size: 1.6rem; font-weight: 600; margin-bottom: 1rem; }
-.home-intro p { max-width: 36rem; }
-.home-intro p + p { margin-top: 0.9rem; }
-.home-intro .aside { color: var(--muted); font-size: 0.98rem; }
+/* ---------- Home: vertical slides ----------
+   Native scrolling throughout. Snapping is "proximity": the page settles onto
+   a slide only when a scroll ends near one, and a slide may run taller than
+   the screen (phones) without trapping the reader. */
+html.slides { scroll-snap-type: y proximity; }
 
-.home-section { padding: 2.6rem 0 0; }
-.home-section .section-label { display: block; margin-bottom: 1rem; }
-.home-section .more { margin-top: 1rem; font-size: 0.95rem; }
-.home-section .more a { color: var(--muted); }
-.home-section .more a:hover { color: var(--accent); }
+/* The nav floats over the slides so every slide gets the full screen. */
+.slides .site-nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 30;
+  padding: 1.5rem 0 1.1rem;
+  background: linear-gradient(var(--bg) 62%, transparent);
+}
+
+.slide {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6.5rem 0 4.5rem;
+  scroll-snap-align: start;
+}
+.slide-body { width: 100%; }
+
+/* Section names are plain words, not tracked caps: the headline does the work. */
+.slide-label {
+  margin-bottom: 1.6rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+.slide-label:has(+ .slide-title) { margin-bottom: 0.7rem; }
+
+.slide-title {
+  font-size: clamp(1.9rem, 4.6vw, 2.75rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin-bottom: 2rem;
+}
+
+.slide .more { margin-top: 1.4rem; font-size: 0.95rem; }
+.slide .more a { color: var(--muted); }
+.slide .more a:hover { color: var(--accent); }
+.slide .more .sep { color: var(--faint); margin: 0 0.6em; }
+
+/* Intro */
+.slide-intro h1 { font-size: clamp(3rem, 10vw, 5.25rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; margin-bottom: 1.6rem; }
+.slide-intro p { max-width: 34rem; }
+.slide-intro p + p { margin-top: 1rem; }
+.slide-intro .intro-lede { font-size: clamp(1.15rem, 2.4vw, 1.3rem); line-height: 1.6; }
+.slide-intro .aside { color: var(--muted); font-size: 0.98rem; }
+
+.slide-next {
+  position: absolute; left: 50%; bottom: 1.6rem;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
+  font-size: 0.9rem;
+  color: var(--faint);
+  text-decoration: none;
+}
+.slide-next:hover { color: var(--accent); }
+.slide-next .arrow { font-size: 0.95rem; animation: nudge 2.4s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+@media (max-height: 560px) { .slide-next { display: none; } }
+
+/* Resume */
+.resume-summary { max-width: 36rem; margin-bottom: 1.6rem; }
+.role-list { list-style: none; }
+.role-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--line);
+}
+.role-list li:first-child { border-top: 0; padding-top: 0; }
+.role-list .r-title { grid-column: 1; }
+.role-list .d { grid-column: 2; grid-row: 1; font-size: 0.85rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+.role-list .r-org { grid-column: 1 / -1; font-size: 0.95rem; color: var(--muted); }
+.role-list .r-org a { color: var(--muted); }
+.role-list .r-org a:hover { color: var(--accent); }
+
+/* The stage pins the resume slide; the footer sheet then scrolls up over its
+   lower half. When the slide is taller than the screen, home.js sets
+   --slide-h so it pins by its bottom edge instead and nothing gets skipped. */
+.resume-stage { position: relative; }
+.slide-resume {
+  position: sticky;
+  top: min(0px, calc(100svh - var(--slide-h, 100svh)));
+  z-index: 0;
+}
+
+.footer-sheet {
+  position: relative;
+  z-index: 1;
+  min-height: 50vh;
+  min-height: 50svh;
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -18px 48px -24px var(--shadow);
+  scroll-snap-align: end;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.footer-sheet::before {
+  /* grabber, the sheet's only ornament */
+  content: "";
+  position: absolute; top: 0.7rem; left: 50%;
+  width: 2.4rem; height: 4px;
+  margin-left: -1.2rem;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.sheet-body { padding-top: 3rem; padding-bottom: 2.4rem; }
+.sheet-kicker { font-size: 0.95rem; color: var(--muted); margin-bottom: 0.3rem; }
+.sheet-hello { font-size: clamp(1.7rem, 4.5vw, 2.6rem); font-weight: 750; letter-spacing: -0.035em; line-height: 1.1; color: var(--text); }
+.sheet-links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; margin-top: 1.3rem; }
+.footer-sheet a { color: var(--muted); text-decoration: none; }
+.footer-sheet a:hover { color: var(--accent); }
+.footer-sheet .sheet-hello a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
+.footer-sheet .sheet-hello a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.sheet-foot {
+  display: flex; justify-content: space-between; gap: 1rem;
+  margin-top: 2.2rem; padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem; color: var(--faint);
+}
+.sheet-foot a { color: var(--faint); }
+
+/* Section rail: wide screens only, quiet until hovered. */
+.slide-rail { display: none; }
+@media (min-width: 1100px) {
+  .slide-rail {
+    display: block;
+    position: fixed; right: 2rem; top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    transition: opacity 0.3s ease;
+  }
+  .slide-rail ol { list-style: none; }
+  .slide-rail li + li { margin-top: 0.55rem; }
+  .slide-rail a {
+    display: flex; align-items: center; justify-content: flex-end; gap: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--faint);
+    text-decoration: none;
+  }
+  .slide-rail a::after {
+    content: "";
+    width: 0.9rem; height: 1px;
+    background: currentColor;
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+  .slide-rail a span { opacity: 0; transform: translateX(4px); transition: opacity 0.2s ease, transform 0.2s ease; }
+  .slide-rail:hover a span, .slide-rail a.is-current span, .slide-rail a:focus-visible span { opacity: 1; transform: none; }
+  .slide-rail a.is-current { color: var(--text); }
+  .slide-rail a.is-current::after { width: 1.8rem; background: var(--accent); }
+  .slide-rail a:hover { color: var(--accent); }
+  .slide-rail.is-hidden { opacity: 0; pointer-events: none; }
+}
+
+/* Scroll-linked motion, where the browser drives it natively (no JS, no
+   scroll listeners). Each slide's content eases in as it arrives, and the
+   resume recedes a touch as the sheet rises over it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .slide:not(.slide-intro) .slide-body {
+      animation: slide-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 75%;
+    }
+    @keyframes slide-arrive {
+      from { opacity: 0; transform: translateY(2.5rem); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .resume-stage { timeline-scope: --sheet; }
+    .footer-sheet { view-timeline: --sheet block; }
+    .slide-resume {
+      transform-origin: 50% 0;
+      animation: resume-recede linear both;
+      animation-timeline: --sheet;
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes resume-recede {
+      to { opacity: 0.45; transform: scale(0.97) translateY(-1rem); }
+    }
+
+    .sheet-body {
+      animation: sheet-settle linear both;
+      animation-timeline: --sheet;
+      animation-range: entry 20% entry 100%;
+    }
+    @keyframes sheet-settle {
+      from { opacity: 0; transform: translateY(1.5rem); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-next .arrow { animation: none; }
+}
 
 /* ---------- Post list ---------- */
 .post-list { list-style: none; }
@@ -155,6 +381,7 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; text-wrap: balance; }
 .project-list .p-head { display: flex; align-items: baseline; gap: 1rem; }
 .project-list .p-head .d { margin-left: auto; flex-shrink: 0; font-size: 0.85rem; color: var(--faint); font-variant-numeric: tabular-nums; }
 .project-list p { margin-top: 0.15rem; font-size: 0.95rem; color: var(--muted); max-width: 34rem; }
+.projects-index .more { margin-top: 1.8rem; }
 .group-label { font-size: 0.9rem; color: var(--faint); margin-bottom: 0.6rem; }
 .project-list + .group-label { margin-top: 1.8rem; }
 .group-label a { color: var(--muted); }
@@ -485,18 +712,124 @@ a.footnote { text-decoration: none; color: var(--accent); font-size: 0.8em; }
 .article-nav .an-title { color: var(--muted); }
 .article-nav a:hover .an-title { color: var(--accent); }
 
-/* ---------- Project page ---------- */
+/* ---------- Project page ----------
+   Title and facts up top, a framed cover that steps a little wider than the
+   column on large screens, then the resume's margin-label sections. */
 .project-page { padding: 4.5rem 0 1rem; }
-.project-page .crumb { font-size: 0.9rem; margin-bottom: 1.6rem; }
-.project-page .crumb a { color: var(--muted); text-decoration: none; }
-.project-page .crumb a:hover { color: var(--accent); }
-.project-page h1 { font-size: clamp(1.65rem, 4.5vw, 2.1rem); }
-.project-page .tagline { margin-top: 0.7rem; color: var(--muted); max-width: 36rem; }
-.project-page .p-meta { margin-top: 0.9rem; font-size: 0.9rem; color: var(--faint); }
-.project-page .p-links { margin-top: 0.35rem; font-size: 0.95rem; }
-.project-page .p-links a { margin-right: 1rem; }
-.project-cover { margin: 2.2rem 0; }
-.project-cover img { border-radius: 6px; border: 1px solid var(--line); }
+.project-page .crumb { font-size: 0.9rem; margin-bottom: 1.8rem; }
+.project-page .crumb a { color: var(--muted); }
+
+.pp-head h1 { font-size: clamp(2.6rem, 8vw, 3.8rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; }
+.pp-tagline { margin-top: 1rem; max-width: 34rem; font-size: clamp(1.1rem, 2.4vw, 1.28rem); line-height: 1.5; color: var(--muted); }
+
+.pp-facts {
+  display: flex; flex-wrap: wrap;
+  gap: 0.9rem 2.6rem;
+  margin-top: 1.8rem;
+}
+.pp-facts dt { font-size: 0.8rem; color: var(--faint); }
+.pp-facts dd { font-weight: 500; }
+
+.pp-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.8rem; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.btn-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--bg); }
+
+.pp-cover { margin: 2.8rem 0 2.6rem; }
+.pp-cover img {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px -36px var(--shadow);
+}
+@media (min-width: 920px) { .pp-cover { margin-left: -4rem; margin-right: -4rem; } }
+
+.project-page .r-body.prose { font-size: 1.05rem; }
+.pp-note { font-family: var(--serif); font-size: 1.05rem; line-height: 1.65; }
+.pp-stack { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.pp-stack li {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.pp-next {
+  display: block;
+  margin-top: 3.2rem;
+  padding: 1.6rem 0 0.4rem;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+}
+.pp-next-dir { display: block; font-size: 0.85rem; color: var(--faint); }
+.pp-next-title { display: block; margin-top: 0.2rem; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 750; letter-spacing: -0.035em; color: var(--text); }
+.pp-next-title .arrow { display: inline-block; color: var(--accent); transition: transform var(--mid) var(--ease); }
+.pp-next-tag { display: block; margin-top: 0.3rem; max-width: 34rem; font-size: 0.95rem; color: var(--muted); }
+.pp-next:hover .pp-next-title { color: var(--accent); }
+.pp-next:hover .arrow { transform: translateX(0.4rem); }
+.pp-next-title { transition: color var(--fast) var(--ease); }
+
+/* ---------- Resume ----------
+   Section names in a margin column on wide screens, so the content column
+   keeps a reading measure and the eye runs straight down it. */
+.resume { padding: 4.5rem 0 1rem; }
+
+.resume-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 2rem;
+  padding-bottom: 2.2rem;
+}
+.resume-head h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
+.resume-headline { margin-top: 0.5rem; font-size: 1.15rem; font-weight: 500; color: var(--accent); }
+.resume-relocate { margin-top: 1rem; max-width: 30rem; font-size: 0.92rem; color: var(--muted); }
+.resume-relocate strong { font-weight: 500; color: var(--text); }
+.resume-contact { list-style: none; flex-shrink: 0; text-align: right; font-size: 0.9rem; line-height: 1.75; color: var(--muted); }
+.resume-contact a { color: var(--muted); text-decoration: none; }
+.resume-contact a:hover { color: var(--accent); }
+
+.r-section {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  padding: 1.6rem 0 0.4rem;
+  border-top: 1px solid var(--line);
+}
+.r-section + .r-section { margin-top: 1.2rem; }
+.r-label { font-size: 1rem; font-weight: 500; letter-spacing: 0; color: var(--accent); line-height: 1.6; }
+
+.r-summary { font-family: var(--serif); font-size: 1.08rem; line-height: 1.65; }
+
+.r-entry + .r-entry { margin-top: 2rem; }
+.r-row { display: flex; align-items: baseline; gap: 1rem; }
+.r-row .d { margin-left: auto; flex-shrink: 0; font-size: 0.85rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+
+.r-org { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; }
+.r-org a { color: inherit; text-decoration: none; }
+.r-org a:hover { color: var(--accent); }
+.r-org .where { margin-left: 0.3em; font-size: 0.85rem; font-weight: 400; letter-spacing: 0; color: var(--faint); }
+
+.r-role { font-weight: 500; }
+.r-org + .r-row { margin-top: 0.15rem; }
+.r-entry ul + .r-row { margin-top: 1.1rem; }
+
+.r-entry ul { list-style: none; margin-top: 0.45rem; font-family: var(--serif); font-size: 1rem; line-height: 1.6; }
+.r-entry li { position: relative; padding-left: 1.1rem; }
+.r-entry li + li { margin-top: 0.3rem; }
+.r-entry li::before { content: "–"; position: absolute; left: 0; color: var(--faint); }
+
+.r-skills { display: grid; grid-template-columns: 7rem minmax(0, 1fr); row-gap: 0.5rem; column-gap: 1rem; }
+.r-skills dt { color: var(--muted); font-size: 0.95rem; }
+.r-skills dd { font-family: var(--serif); }
+
+@media (max-width: 760px) {
+  .resume { padding-top: 3.5rem; }
+  .resume-head { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+  .resume-contact { text-align: left; }
+  .r-section { grid-template-columns: 1fr; row-gap: 0.9rem; }
+  .r-row { flex-wrap: wrap; column-gap: 0.75rem; row-gap: 0; }
+  .r-row .d { margin-left: 0; }
+  .r-skills { grid-template-columns: 1fr; row-gap: 0; }
+  .r-skills dd + dt { margin-top: 0.7rem; }
+}
 
 /* ---------- Simple pages (legal, etc.) ---------- */
 .simple-page { padding: 4.5rem 0 1rem; }
@@ -550,3 +883,168 @@ a.footnote { text-decoration: none; color: var(--accent); font-size: 0.8em; }
 
 /* Legacy reveal classes — always visible, no animation */
 .reveal { opacity: 1; }
+
+/* =====================================================================
+   Interaction: hover states and motion, layered over the rules above.
+   One easing curve (--ease) and three durations (--fast/--mid/--slow).
+   Everything that moves is off under prefers-reduced-motion.
+   ===================================================================== */
+
+/* ---------- Links ---------- */
+/* Inline links: the underline thickens and turns cobalt. */
+a {
+  transition:
+    color var(--fast) var(--ease),
+    text-decoration-color var(--fast) var(--ease),
+    text-decoration-thickness var(--fast) var(--ease);
+}
+a:hover { color: var(--accent); text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+a:active { color: var(--accent-strong); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+/* Quiet links (nav, footers, crumbs, contact): no underline at rest; one
+   draws in from the left on hover. */
+.nav-links a,
+.site-footer a,
+.footer-sheet .sheet-links a,
+.sheet-foot a,
+.crumb a,
+.arrow-link,
+.resume-contact a,
+.toc-body a {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 1px;
+  transition: color var(--fast) var(--ease), background-size var(--mid) var(--ease);
+}
+.nav-links a:hover,
+.site-footer a:hover,
+.footer-sheet .sheet-links a:hover,
+.sheet-foot a:hover,
+.crumb a:hover,
+.arrow-link:hover,
+.resume-contact a:hover,
+.toc-body a:hover { color: var(--accent); background-size: 100% 1px; }
+.nav-links a.active { text-decoration: none; color: var(--text); background-size: 100% 1px; }
+.nav-links a.active:hover { color: var(--accent); }
+
+.brand { transition: color var(--fast) var(--ease); }
+
+/* Theme toggle: half a turn on hover. */
+.theme-toggle { transition: transform var(--slow) var(--ease), border-color var(--fast) var(--ease); }
+.theme-toggle:hover { transform: rotate(180deg); border-color: var(--accent); }
+.theme-toggle:hover::before { background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); }
+
+/* ---------- Post rows: an arrow slides in, the title nudges over ---------- */
+.post-list a { position: relative; }
+.post-list .t { transition: transform var(--mid) var(--ease), color var(--fast) var(--ease); }
+.post-list .d { transition: color var(--fast) var(--ease); }
+.post-list a:hover .t { text-decoration-color: transparent; transform: translateX(0.4rem); }
+.post-list a:hover .d { color: var(--accent); }
+@media (hover: hover) and (min-width: 760px) {
+  .post-list a::before {
+    content: "\2192";
+    position: absolute;
+    left: -1.15rem;
+    color: var(--accent);
+    opacity: 0;
+    transform: translateX(-0.4rem);
+    transition: opacity var(--fast) var(--ease), transform var(--mid) var(--ease);
+  }
+  .post-list a:hover::before { opacity: 1; transform: none; }
+}
+
+/* ---------- Project rows: the whole row is the link ---------- */
+.project-list li { position: relative; }
+.project-list .p-head a {
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--fast) var(--ease);
+}
+/* Stretch the title link over the row; links inside the tagline stay on top. */
+.project-list .p-head a::before { content: ""; position: absolute; inset: 0; }
+.project-list p a { position: relative; z-index: 1; }
+.project-list .p-head a::after {
+  content: "\2192";
+  display: inline-block;
+  margin-left: 0.35em;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-0.35rem);
+  transition: opacity var(--fast) var(--ease), transform var(--mid) var(--ease);
+}
+.project-list .p-head a[href^="http"]::after { content: "\2197"; }
+.project-list li:hover .p-head a { color: var(--accent); }
+.project-list li:hover .p-head a::after { opacity: 1; transform: none; }
+.project-list .d, .project-list p { transition: color var(--fast) var(--ease); }
+.project-list li:hover .d { color: var(--accent); }
+.project-list li:hover p { color: var(--text); }
+
+/* ---------- Other rows ---------- */
+.article-nav .an-title, .article-nav .an-dir { transition: color var(--fast) var(--ease); }
+.article-nav a:hover .an-dir { color: var(--accent); }
+.legal-list .ll-title { transition: color var(--fast) var(--ease), transform var(--mid) var(--ease); }
+.legal-list a:hover .ll-title { transform: translateX(0.4rem); }
+.r-org a { transition: color var(--fast) var(--ease); }
+
+/* ---------- Buttons: fill with cobalt ---------- */
+.btn {
+  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+.btn:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.btn:active { transform: translateY(1px); }
+
+/* ---------- Motion ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.65rem); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Page to page: a quick crossfade, with the nav held still (Chrome, Safari). */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: fade-out 0.16s var(--ease) both; }
+  ::view-transition-new(root) { animation: fade-in 0.28s var(--ease) both; }
+  .site-nav { view-transition-name: site-nav; }
+
+  /* Each page's content rises in, block by block. Sections after the first
+     start a beat later. Post bodies are left still: post.js measures them
+     to place sidenotes. */
+  html:not(.slides) main > * { --base: 0ms; }
+  html:not(.slides) main > :nth-child(2) { --base: 120ms; }
+  html:not(.slides) main > :nth-child(n+3) { --base: 220ms; }
+  html:not(.slides) main .wrap > :not(.article-grid):not(.toc):not(.r-section),
+  html:not(.slides) main .r-section {
+    animation: rise var(--slow) var(--ease) both;
+    animation-delay: calc(var(--base) + var(--i, 0) * 70ms);
+  }
+  main .wrap > :nth-child(2), main .r-section:nth-child(2) { --i: 1; }
+  main .wrap > :nth-child(3), main .r-section:nth-child(3) { --i: 2; }
+  main .wrap > :nth-child(4), main .r-section:nth-child(4) { --i: 3; }
+  main .wrap > :nth-child(5), main .r-section:nth-child(5) { --i: 4; }
+  main .wrap > :nth-child(n+6), main .r-section:nth-child(n+6) { --i: 5; }
+
+  /* Home: the intro arrives line by line; the scroll cue last. */
+  .slide-intro .slide-body > * { animation: rise var(--slow) var(--ease) both; }
+  .slide-intro .slide-body > :nth-child(2) { animation-delay: 90ms; }
+  .slide-intro .slide-body > :nth-child(3) { animation-delay: 180ms; }
+  .slide-intro .slide-body > :nth-child(n+4) { animation-delay: 270ms; }
+  .slide-intro .slide-next { animation: fade-in 1s var(--ease) 0.7s both; }
+}
+
+/* ---------- "See all" expanders (home) ----------
+   Extra rows only hide once JS is running, so without it everything shows. */
+.js .is-collapsed .is-extra,
+.js .more-block.is-collapsed { display: none; }
+html:not(.js) .see-all { display: none; }
+.more-block { margin-top: 1.8rem; }
+.more-block .group-label { margin-bottom: 0.6rem; }
+
+.btn-small { padding: 0.3rem 0.85rem; font-size: 0.88rem; border-radius: 999px; font-weight: 500; }
+.slide .more { display: flex; align-items: center; gap: 1.1rem; }
+.slide .more .rss { font-size: 0.95rem; }
+

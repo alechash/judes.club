@@ -1,0 +1,33 @@
+# Work that lives on its own site; each entry is one line here and links out.
+# Projects with pages on judes.club live in _projects/ instead.
+#
+# list: projects  -> shown in Projects (home slide + /projects/), sorted by
+#                    `order` together with _projects/
+# list: past      -> shown on /past-work/
+# list: hidden    -> kept for the record, shown nowhere
+- title: BenchScout
+  url: https://benchscout.com
+  host: benchscout.com
+  list: projects
+  order: 2
+  tagline: Live scores, play-by-play, and odds across five leagues, with an archive back to 1901.
+- title: OutShine
+  url: https://belayer.dev/work/outshine/
+  host: case study
+  list: past
+  tagline: A sales platform and AI assistant for a national commercial window cleaning company.
+- title: Bricklane
+  url: https://bricklane.app
+  host: bricklane.app
+  list: hidden
+  tagline: Invoicing for service companies, with payments, recurring work, and sales tax built in.
+- title: Verbuise
+  url: https://verbuise.com
+  host: verbuise.com
+  list: hidden
+  tagline: AI localization that makes a product feel native in any language.
+- title: Statball
+  url: https://statball.net
+  host: statball.net
+  list: hidden
+  tagline: A baseball model that prices every MLB game, backtested on 170,000 games.
